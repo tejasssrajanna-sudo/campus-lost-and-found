@@ -1,9 +1,14 @@
 const token=localStorage.token; const user=JSON.parse(localStorage.user||"null");
 const userBox=document.getElementById("userBox"), adminLink=document.getElementById("adminLink");
-if(user) userBox.innerHTML=`Hi, ${user.name} <button onclick="logout()">Logout</button>`; if(user.role === "admin" || user.role === "security") {
-  adminLink.textContent = user.role === "security" ? "Security" : "Admin";
-  adminLink.classList.remove("hidden");}
-else userBox.innerHTML='<a href="login.html">Login</a>';
+if(user) {
+  userBox.innerHTML='Hi, ${user.name} <button onclick="logout()">Logout</button>';
+  if(user.role === "admin" || user.role === "security") {
+    adminLink.textContent = user.role === "security" ? "Security" : "Admin";
+    adminLink.classList.remove("hidden");
+  }
+} else {
+  userBox.innerHTML='<a href="login.html">Login</a>';
+}
 function logout(){localStorage.clear();location.reload()}
 async function loadItems(){
  const q=document.getElementById("search")?.value||"", type=document.getElementById("type")?.value||"";
