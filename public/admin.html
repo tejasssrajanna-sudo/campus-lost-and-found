@@ -1,0 +1,17 @@
+<!DOCTYPE html><html><head><meta charset="UTF-8"><title>Admin Dashboard</title><link rel="stylesheet" href="style.css"></head>
+<body><header><div class="brand">🛡️ Admin Dashboard</div><nav><a href="index.html">Home</a></nav></header>
+<main class="container"><div id="stats" class="stats"></div><h2>Claims</h2><div id="claims"></div><h2>All Reports</h2><div id="items"></div></main>
+<script>
+const H={Authorization:'Bearer '+localStorage.token};
+async function load(){
+ let r=await fetch('/api/admin/stats',{headers:H}); if(r.status===403||r.status===401)return location.href='login.html';
+ let s=await r.json();stats.innerHTML=`<div class="stat">Total Reports <b>${s.items.total||0}</b></div><div class="stat">Lost <b>${s.items.lost||0}</b></div><div class="stat">Found <b>${s.items.found||0}</b></div><div class="stat">Returned <b>${s.items.returned||0}</b></div><div class="stat">Pending Claims <b>${s.claims.pending||0}</b></div>`;
+ let c=await (await fetch('/api/admin/claims',{headers:H})).json();
+ claims.innerHTML=c.map(x=>`<div class="card"><b>${x.title}</b> — ${x.claimant} (${x.claimant_email})<p>${x.message}</p><p>Status: ${x.status}</p>${x.status==='pending'?`<button onclick="claim(${x.id},'approved')">Approve</button> <button onclick="claim(${x.id},'rejected')">Reject</button>`:''}</div>`).join('')||'<p>No claims.</p>';
+ let i=await (await fetch('/api/admin/items',{headers:H})).json();
+ items.innerHTML=i.map(x=>`<div class="card admin-row"><b>${x.title}</b> <span class="badge">${x.type}</span><span>${x.reporter}</span><span>${x.status}</span><select onchange="status(${x.id},this.value)"><option>reported</option><option>claimed</option><option>returned</option><option>closed</option></select></div>`).join('');
+}
+async function claim(id,status){await fetch('/api/admin/claims/'+id,{method:'PATCH',headers:{...H,'Content-Type':'application/json'},body:JSON.stringify({status})});load()}
+async function status(id,status){await fetch('/api/admin/items/'+id+'/status',{method:'PATCH',headers:{...H,'Content-Type':'application/json'},body:JSON.stringify({status})});load()}
+load();
+</script></body></html>

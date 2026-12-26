@@ -1,0 +1,12 @@
+<!DOCTYPE html><html><head><meta charset="UTF-8"><title>Report Item</title><link rel="stylesheet" href="style.css"></head>
+<body><header><div class="brand">🎓 Campus Lost & Found</div><nav><a href="index.html">Home</a></nav></header>
+<main class="container"><div class="card form-card"><h2>Report Lost / Found Item</h2><p>Login is required.</p>
+<form id="form" enctype="multipart/form-data">
+<select name="type" required><option value="">Select type</option><option value="lost">I Lost an Item</option><option value="found">I Found an Item</option></select>
+<input name="title" placeholder="Item title e.g. Black Wallet" required><input name="category" placeholder="Category e.g. Wallet, ID Card, Electronics" required>
+<input name="location" placeholder="Where was it lost/found?" required><input name="event_date" type="date" required>
+<textarea name="description" placeholder="Describe the item, identifying marks, etc." required></textarea>
+<input name="image" type="file" accept="image/png,image/jpeg,image/webp"><button class="btn">Submit Report</button></form><p id="msg"></p></div></main>
+<script>
+form.onsubmit=async e=>{e.preventDefault();let r=await fetch('/api/items',{method:'POST',headers:{Authorization:'Bearer '+localStorage.token},body:new FormData(form)});let d=await r.json();msg.textContent=d.message;if(r.ok){form.reset();setTimeout(()=>location.href='my-items.html',700)}}
+</script></body></html>

@@ -1,0 +1,7 @@
+<!DOCTYPE html><html><head><meta charset="UTF-8"><title>Login</title><link rel="stylesheet" href="style.css"></head>
+<body><main class="auth"><div class="card"><h2>Campus Login</h2><form id="loginForm">
+<input name="email" type="email" placeholder="College email" required><input name="password" type="password" placeholder="Password" required>
+<button class="btn">Login</button></form><p id="msg"></p><p>New student? <a href="register.html">Create account</a></p></div></main>
+<script>
+loginForm.onsubmit=async e=>{e.preventDefault();let f=new FormData(loginForm);let r=await fetch('/api/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(Object.fromEntries(f))});let d=await r.json();if(!r.ok)return msg.textContent=d.message;localStorage.token=d.token;localStorage.user=JSON.stringify(d.user);location.href='index.html'}
+</script></body></html>

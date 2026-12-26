@@ -1,0 +1,6 @@
+<!DOCTYPE html><html><head><meta charset="UTF-8"><title>My Reports</title><link rel="stylesheet" href="style.css"></head>
+<body><header><div class="brand">🎓 Campus Lost & Found</div><nav><a href="index.html">Home</a><a href="report.html">Report</a></nav></header>
+<main class="container"><h2>My Reports</h2><div id="items" class="grid"></div></main>
+<script>
+async function load(){let r=await fetch('/api/my-items',{headers:{Authorization:'Bearer '+localStorage.token}});if(r.status===401)return location.href='login.html';let a=await r.json();items.innerHTML=a.map(x=>`<div class="card"><h3>${x.title}</h3><span class="badge">${x.type}</span><p>${x.description}</p><p>📍 ${x.location}</p><p>Status: <b>${x.status}</b></p>${x.image?`<img class="thumb" src="${x.image}">`:''}</div>`).join('')||'<p>No reports yet.</p>'}load();
+</script></body></html>
