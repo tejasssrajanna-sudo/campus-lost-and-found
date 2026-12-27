@@ -9,14 +9,17 @@ const fs = require("fs");
 const app = express();
 const PORT = process.env.PORT || 3000;
 
-const db = mysql.createPool({
+ const db = mysql.createPool({
   host: process.env.DB_HOST || "127.0.0.1",
+  port: Number(process.env.DB_PORT) || 3306,
   user: process.env.DB_USER || "root",
   password: process.env.DB_PASSWORD || "",
   database: process.env.DB_NAME || "campus_lost_found",
+  ssl: process.env.DB_HOST ? { rejectUnauthorized: false } : undefined,
   waitForConnections: true,
   connectionLimit: 10
 });
+
 
 const uploadDir = path.join(__dirname, "uploads");
 if (!fs.existsSync(uploadDir)) fs.mkdirSync(uploadDir);
